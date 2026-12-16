@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # ðŸŽ¬ Encodr Lite â€” Media Transcoding & Job Queue Dashboard
 
