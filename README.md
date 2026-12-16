@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-# 🎬 Encodr Lite — Media Transcoding & Job Queue Dashboard
+# ðŸŽ¬ Encodr Lite â€” Media Transcoding & Job Queue Dashboard
 
 **Strictly typed Next.js 16 + React 19 media transcoding dashboard featuring shared Zod validation, HMAC-authenticated API routes, and a deterministic run state machine.**
 
@@ -16,26 +16,26 @@
 
 ---
 
-## 🖼️ Visual Preview & System Architecture
+## ðŸ–¼ï¸ Visual Preview & System Architecture
 
 Encodr Lite pairs a client-side React Hook Form + TanStack React Query dashboard with Next.js App Router API routes and a pure elapsed-time transcoding state machine (`computeRun`):
 
 ```mermaid
 flowchart LR
     UI["Jobs Dashboard & Detail UI<br/>(React Hook Form + Zod)"] -->|Bearer Auth + JSON| API["Next.js App Router API<br/>(/api/auth, /api/jobs, /api/runs)"]
-    API --> Store["In-Memory Store & Pure State Machine<br/>(QUEUED → DOWNLOADING → TRANSCODING → COMPLETED/FAILED)"]
+    API --> Store["In-Memory Store & Pure State Machine<br/>(QUEUED â†’ DOWNLOADING â†’ TRANSCODING â†’ COMPLETED/FAILED)"]
     Store -->|1s Visibility-Aware Poll| Query["TanStack React Query + useRunPolling"]
     Query --> UI
 ```
 
-> 📄 For the full engineering breakdown, see the [Technical Report](REPORT.pdf).
+> ðŸ“„ For the full engineering breakdown, see the [Technical Report](REPORT.pdf).
 
 ---
 
-## ✨ Key Features
+## âœ¨ Key Features
 
 - **Shared Client & Server Validation**: Single-source Zod schemas (`sourceUrlSchema`, `createJobSchema`, `loginSchema`, `startRunSchema`) power both inline React Hook Form validation and server-side API route guards.
-- **Deterministic Run State Machine**: `computeRun` models transcoding lifecycle transitions (`QUEUED` → `DOWNLOADING` → `TRANSCODING` → `COMPLETED` across a 12-second timeline) purely from elapsed time, producing `1080p`, `720p`, and `480p` rendition outputs as well as simulated failure handling (`FAILED` at 8s for corrupt media streams).
+- **Deterministic Run State Machine**: `computeRun` models transcoding lifecycle transitions (`QUEUED` â†’ `DOWNLOADING` â†’ `TRANSCODING` â†’ `COMPLETED` across a 12-second timeline) purely from elapsed time, producing `1080p`, `720p`, and `480p` rendition outputs as well as simulated failure handling (`FAILED` at 8s for corrupt media streams).
 - **Real-Time Job Queue & Polling**: Built with TanStack React Query and a custom `useRunPolling` hook that polls active runs every 1 second, pauses automatically when the browser tab is hidden, and streams stage-by-stage progress percentages and execution logs.
 - **HMAC-Signed Bearer Authentication**: Stateless `userId.expiry.signature` tokens signed with Node.js `crypto` HMAC-SHA256 (`timingSafeEqual` verification and 8-hour TTL) protect job and run endpoints alongside a dedicated `/signin` flow.
 - **Enterprise Dashboard & Theme Support**: Multi-metric Jobs Dashboard (`/jobs`), detailed pipeline inspector (`/jobs/[id]`) with optional auto-start, and profile/theme preferences (`/settings` with Light/Dark mode toggle).
@@ -43,7 +43,7 @@ flowchart LR
 
 ---
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -56,26 +56,26 @@ flowchart LR
 
 ---
 
-## 👨‍💻 Author & Links
+## ðŸ‘¨â€ðŸ’» Author & Links
 
 <table border="0" itemscope itemtype="https://schema.org/Person">
   <tr>
     <td width="130" align="center" valign="middle">
-      <img src="https://github.com/Tharun4743.png" width="105" style="border-radius: 6px;" alt="Tharunkumar K — Full Stack Developer & AI Systems Engineer at V.S.B. Engineering College" title="Tharunkumar K — V.S.B. Engineering College (VSBEC)" itemprop="image" />
+      <img src="https://github.com/Tharun4743.png" width="105" style="border-radius: 6px;" alt="Tharunkumar K â€” Full Stack Developer & AI Systems Engineer at V.S.B. Engineering College" title="Tharunkumar K â€” V.S.B. Engineering College (VSBEC)" itemprop="image" />
     </td>
     <td>
       <h3 itemprop="name">Tharunkumar K</h3>
       <p>
         <b itemprop="jobTitle">Full-Stack Systems Engineer &amp; AI/ML Developer</b> | <b>V.S.B. Engineering College (VSBEC)</b><br/>
-        🎓 <b>B.Tech in Information Technology</b> — <b>V.S.B. Engineering College, Karur</b> (Batch 2024–2028)<br/>
-        💼 <b>Full-Stack Engineering Intern</b> — <b>Neura Global</b> (Certificate ID: <code>NG/SIP/2026/015</code>) · <b>Software Intern</b> — <b>Infosys Springboard</b><br/>
-        🏆 <b>1st Place Winner</b> — <b>Code Thugs 2K26</b> | 🥉 <b>3rd Prize</b> — <b>Neural Minds AI/ML Hackathon</b><br/>
-        🇮🇳 <b>National Finalist</b> — <b>Odoo × NMIT 2026 &amp; India Innovates 2026</b> | 🚀 <b>SIH 2025 &amp; 2026 Top 50 Nominee</b>
+        ðŸŽ“ <b>B.Tech in Information Technology</b> â€” <b>V.S.B. Engineering College, Karur</b> (Batch 2024â€“2028)<br/>
+        ðŸ’¼ <b>Full-Stack Engineering Intern</b> â€” <b>Neura Global</b> (Certificate ID: <code>NG/SIP/2026/015</code>) Â· <b>Software Intern</b> â€” <b>Infosys Springboard</b><br/>
+        ðŸ† <b>1st Place Winner</b> â€” <b>Code Thugs 2K26</b> | ðŸ¥‰ <b>3rd Prize</b> â€” <b>Neural Minds AI/ML Hackathon</b><br/>
+        ðŸ‡®ðŸ‡³ <b>National Finalist</b> â€” <b>Odoo Ã— NMIT 2026 &amp; India Innovates 2026</b> | ðŸš€ <b>SIH 2025 &amp; 2026 Top 50 Nominee</b>
       </p>
       <p>
-        🚀 <b>Flagship Engineering Systems:</b><br/>
-        • ⚡ <b>GOAT Code Editor (GOAT-CE)</b> — Real-Time Collaborative Web IDE, WebRTC Voice Mesh &amp; AI &nbsp;<a href="https://github.com/Tharun4743/GOAT-CE"><img src="https://img.shields.io/badge/Code-181717?style=flat-square&logo=github&logoColor=white" alt="Code" /></a>&nbsp;<a href="https://goatcode-editor.onrender.com"><img src="https://img.shields.io/badge/Live_Demo-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a><br/>
-        • 🏛️ <b>VSBEC IT Vault (TaskManager)</b> — Institutional Task Governance, Coding Sandbox &amp; LeetCode/GitHub Sync &nbsp;<a href="https://github.com/Tharun4743/taskmanager"><img src="https://img.shields.io/badge/Code-181717?style=flat-square&logo=github&logoColor=white" alt="Code" /></a>&nbsp;<a href="https://taskmanagervsbec.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a><br/>
+        ðŸš€ <b>Flagship Engineering Systems:</b><br/>
+        â€¢ âš¡ <b>GOAT Code Editor (GOAT-CE)</b> â€” Real-Time Collaborative Web IDE, WebRTC Voice Mesh &amp; AI &nbsp;<a href="https://github.com/Tharun4743/GOAT-CE"><img src="https://img.shields.io/badge/Code-181717?style=flat-square&logo=github&logoColor=white" alt="Code" /></a>&nbsp;<a href="https://goatcode-editor.onrender.com"><img src="https://img.shields.io/badge/Live_Demo-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a><br/>
+        â€¢ ðŸ›ï¸ <b>VSBEC IT Vault (TaskManager)</b> â€” Institutional Task Governance, Coding Sandbox &amp; LeetCode/GitHub Sync &nbsp;<a href="https://github.com/Tharun4743/taskmanager"><img src="https://img.shields.io/badge/Code-181717?style=flat-square&logo=github&logoColor=white" alt="Code" /></a>&nbsp;<a href="https://taskmanagervsbec.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a><br/>
         <a href="https://tharunkumark4743.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-0284c7?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>&nbsp;
         <a href="https://github.com/Tharun4743"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>&nbsp;
         <a href="https://www.linkedin.com/in/tharunkumark4743"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;
@@ -88,14 +88,14 @@ flowchart LR
 
 ---
 
-## 🔒 License
+## ðŸ”’ License
 
 This repository and its source code are governed by a proprietary license. See [LICENSE.md](LICENSE.md) for full terms and conditions.
 
 <!--
 SEO & Recruiter Metadata:
-Project: Encodr-lite-take-home (Encodr Lite — Media Transcoding & Job Queue Dashboard)
-Author: Tharunkumar K | B.Tech IT, V.S.B. Engineering College (VSBEC), Karur (2024–2028)
+Project: Encodr-lite-take-home (Encodr Lite â€” Media Transcoding & Job Queue Dashboard)
+Author: Tharunkumar K | B.Tech IT, V.S.B. Engineering College (VSBEC), Karur (2024â€“2028)
 Role Relevance: Full-Stack Engineer, Frontend Engineer, Next.js / TypeScript Developer
 Core Stack: Next.js 16, React 19, TypeScript, Tailwind CSS v4, TanStack React Query, React Hook Form, Zod, Vitest, HMAC-SHA256 Auth
 Highlights: Deterministic finite state machine for transcoding runs, shared client/server Zod schemas, visibility-aware polling, unit & component test coverage
