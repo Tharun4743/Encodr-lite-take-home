@@ -16,6 +16,12 @@
 
 ---
 
+## 🔍 Visual Preview
+
+> Media transcoding job queue dashboard with real-time FFmpeg worker progress and job status tracking.
+
+---
+
 ## Existing Solutions & Critical Gaps
 
 - **Disconnected Client/Server Validation**: Traditional media dashboards often duplicate form validation on the frontend and backend, leading to schema drift, inconsistent error messages, and invalid job payloads reaching transcoding workers.
